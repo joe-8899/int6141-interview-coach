@@ -1,3 +1,11 @@
+## 在线练习（无需登录）
+
+[打开在线面试](https://joe-8899.github.io/int6141-interview-coach/practice/) · [项目展示与下载](https://joe-8899.github.io/int6141-interview-coach/)
+
+在线版已由维护者配置DeepSeek，访客无需填写密钥。全站每天100次AI调用，北京时间零点重置。确认匿名文字后才发送；临时练习会话两小时过期，主动保存的复盘留在当前浏览器，支持导出和删除。原本机版仍可下载。在线后端源码见 `online/`。
+
+---
+
 # 循证面试：证据驱动的AI面试教练
 
 项目展示：https://joe-8899.github.io/int6141-interview-coach/
