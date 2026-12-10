@@ -75,7 +75,7 @@ async function complete(config, messages, signal, fetchFn = fetch) {
     res = await fetchFn(`${config.baseUrl}/chat/completions`, {
       method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${config.apiKey}` },
       body: JSON.stringify(body), signal: AbortSignal.any([signal ?? new AbortController().signal, AbortSignal.timeout(90000)]),
-      redirect: 'error',
+      redirect: 'manual',
     });
   } catch {
     if (signal?.aborted) throw new AppError(499, '本次生成已取消，可以重新提交。');
