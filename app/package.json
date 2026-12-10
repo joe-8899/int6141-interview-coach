@@ -1,0 +1,14 @@
+{
+  "name": "evidence-interview-coach",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "循证面试：材料解析、面试训练、九维反馈与本机复盘知识库",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}
