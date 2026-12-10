@@ -71,6 +71,7 @@ async function handleApi(request,env,ctx,url){
   }finally{request.signal.removeEventListener('abort',onAbort);if(row&&lease)await env.DB.prepare('UPDATE interview_sessions SET lock_id=NULL,lock_until=0 WHERE id=? AND visitor=? AND lock_id=?').bind(row.id,visitor,lease).run()}
 }
 export default {async fetch(request,env,ctx){const url=new URL(request.url);try{
+  if(['/', '/index.html'].includes(url.pathname)&&['GET','HEAD'].includes(request.method))return new Response(null,{status:302,headers:{Location:'https://joe-8899.github.io/int6141-interview-coach/practice/','Cache-Control':'no-store'}});
   if(url.pathname.startsWith('/api/'))return await handleApi(request,env,ctx,url);
   const asset=ASSETS[url.pathname==='/'?'/index.html':url.pathname];if(!asset)return new Response('Not found',{status:404});
   if(!['GET','HEAD'].includes(request.method))return new Response('Method not allowed',{status:405});
